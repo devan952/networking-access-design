@@ -1,58 +1,69 @@
 
-# Two-Tier Application – Networking and Access Design
+# AWS Two-Tier Application – Networking and Access Design
 
 ## 1. Project Overview
 
-This project presents a secure network architecture
-for a two-tier web application using AWS.
+This project demonstrates a secure network architecture for a two-tier web application using Amazon Web Services (AWS).
 
-The design separates public-facing services from
-private application and database resources.
+The architecture separates public-facing resources from private application and database resources.
 
 ## 2. Project Objectives
 
 - Design public and private subnets.
-- Implement least-privilege access policies.
-- Protect application secrets and credentials.
-- Improve network security and reliability.
+- Configure secure network communication.
+- Apply least-privilege access policies.
+- Protect sensitive credentials.
+- Improve application security and reliability.
 
-## 3. Network Architecture
+## 3. AWS Services Used
 
-The architecture includes:
+| AWS Service | Purpose |
+|---|---|
+| Amazon VPC | Isolated network environment |
+| Public Subnet | Hosts public-facing resources |
+| Private Subnet | Hosts internal application resources |
+| Internet Gateway | Internet connectivity |
+| NAT Gateway | Controlled outbound connectivity |
+| Application Load Balancer | Distributes application traffic |
+| Security Groups | Controls network traffic |
+| IAM | Manages permissions |
+| AWS Secrets Manager | Stores sensitive credentials |
+| CloudTrail | Records AWS account activity |
 
-- Amazon VPC
-- Public Subnet
-- Private Subnet
-- Internet Gateway
-- Application Load Balancer
-- Application Server
-- Database Server
-- AWS Secrets Manager
+## 4. Architecture Diagram
 
-## 4. Network Security
+See: architecture/diagram.md
 
-Public resources are separated from private resources.
-The database is not directly accessible from the internet.
+## 5. Network Configuration
 
-## 5. Access Control
+See: documentation/subnet-configuration.md
 
-IAM roles and security groups are used to provide
-only the permissions required for each service.
+## 6. Access Control Policy
 
-## 6. Secrets Management
+See: policies/access-control-policy.md
 
-Passwords and API keys are stored securely using
-AWS Secrets Manager.
+## 7. Secrets Management Policy
 
-Secrets are never hardcoded in application code
-or uploaded to GitHub.
+See: policies/secrets-management-policy.md
 
-## 7. Expected Outcome
+## 8. Security Best Practices
 
-A secure two-tier network design with subnet
-separation, controlled access, and protected secrets.
+- Separate public and private resources.
+- Do not expose databases to the public internet.
+- Use HTTPS for secure communication.
+- Apply least-privilege permissions.
+- Store credentials securely.
+- Monitor AWS activities.
 
-## 8. Technologies
+## 9. Expected Outcome
+
+The proposed architecture provides secure communication, controlled resource access, subnet isolation and protection of sensitive information.
+
+## 10. Conclusion
+
+This project demonstrates how AWS networking and security services can be used to design a secure and reliable two-tier web application.
+
+## 11. Technologies
 
 - Amazon Web Services (AWS)
 - Amazon VPC
@@ -60,3 +71,5 @@ separation, controlled access, and protected secrets.
 - Security Groups
 - AWS Secrets Manager
 - GitHub
+- Markdown
+- Mermaid
